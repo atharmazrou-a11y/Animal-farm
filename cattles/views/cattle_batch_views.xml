@@ -1,0 +1,79 @@
+<odoo>
+    <record id="view_cattle_batch_tree" model="ir.ui.view">
+        <field name="name">cattle.batch.tree</field>
+        <field name="model">cattle.batch</field>
+        <field name="arch" type="xml">
+            <list string="دفعات التسمين">
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="total_cattle_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cattle_batch_form" model="ir.ui.view">
+        <field name="name">cattle.batch.form</field>
+        <field name="model">cattle.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+
+                        <field name="cattle_feed_type_ids">
+                            <list>
+                                <field name="from_date"/>
+                                <field name="to_date"/>
+                                <field name="cattle_mix_id"/>
+                                <field name="quantity" />
+                                <field name="number_of_days"/>
+                                <field name="total_quantity"/>
+                                <field name="price_of_kilo" />
+                                <field name="cost" sum ="اجمالى تكلفة العلف"/>
+                            </list>
+                        </field>
+                        <field name="cattle_feed_log_ids">
+                            <list>
+                                <field name="from_date"/>
+                                <field name="to_date"/>
+                                <field name="number_of_days"/>
+                                <field name="qty"/>
+                                <field name="total_quantity" />
+                                <field name="unit_price" />
+                                <field name="total_feed_cost" sum="اجمالى تكلفة السلاج"/>
+                            </list>
+
+                        </field>
+                        <hr/>
+                        <field name="total_cattle_count"/>
+                        <field name="batch_purchase_cost"/>
+                        <field name="added_cost"/>
+                        <hr/>
+                        <field name="avg_cattle_price"/>
+                        <field name="avg_cattle_weight"/>
+                        <field name="avg_kg_price"/>
+                        <hr/>
+                        <field name="total_medical_cost"/>
+                        <field name="sum_cost_feed"/>
+                        <field name="sum_cost_eslag"/>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_cattle_batch" model="ir.actions.act_window">
+        <field name="name">دفعات التسمين</field>
+        <field name="res_model">cattle.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_cattle_batch"
+              name="الدفعات / الدورات"
+              parent="menu_cattle_root"
+              action="action_cattle_batch"
+              sequence="5"/>
+</odoo>

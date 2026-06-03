@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- تعريف زر الطباعة -->
+    <record id="action_report_cattle_batch" model="ir.actions.report">
+        <field name="name">تقرير ملخص الدفعة</field>
+        <field name="model">cattle.batch</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">cattles.report_salary_certificate_document</field>
+        <field name="report_file">cattles.report_salary_certificate_document</field>
+        <field name="print_report_name">'ملخص - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_cattle_batch"/>
+        <field name="binding_type">report</field>
+    </record>
+
+<template id="report_salary_certificate_document"
+          t-name="cattles.report_salary_certificate_document">
+            <t t-call="web.external_layout">
+                 <main>
+            <t t-foreach="docs" t-as="o">
+
+            <div class="page">
+                <style>
+                    .salary-cert-page {
+                        font-family: 'Arial', sans-serif;
+                        direction: rtl;
+                        padding: 20px 40px;
+                    }
+                    .header-section {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: flex-start;
+                        margin-bottom: 15px;
+                        border-bottom: 2px solid #1A5276;
+                        padding-bottom: 10px;
+                    }
+                    .cert-date {
+                        font-weight: bold;
+                        text-decoration: underline;
+                        font-size: 12px;
+                        direction: ltr;
+                        color: #000;
+                    }
+                    .to-bank {
+                        font-weight: bold;
+                        font-size: 13px;
+                        color: #000;
+                    }
+                    .cert-body {
+                        font-size: 12px;
+                        line-height: 1.8;
+                        margin-bottom: 20px;
+                        text-align: justify;
+                        color: #000;
+                    }
+                    .cert-body strong {
+                        color: #1A5276;
+                    }
+                    .info-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 10px;
+                        direction: rtl;
+                    }
+                    .info-table td {
+                        border: 1px solid #ccc;
+                        padding: 10px 15px;
+                        width: 50%;
+                        font-size: 12px;
+                    }
+                    .info-table td.label {
+                        background-color: #f2f2f2;
+                        color: #1A5276;
+                        font-weight: bold;
+                        text-align: center;
+                        font-size: 11px;
+                    }
+                    .info-table td.value {
+                        text-align: center;
+                        color: #333;
+                        font-size: 12px;
+                        min-height: 25px;
+                    }
+                    .total-row td {
+                        background-color: #e8e8e8;
+                        font-weight: bold;
+                    }
+                    .total-row td.label {
+                        background-color: #d0d0d0;
+                        color: #1A5276;
+                    }
+                    .footer-note {
+                        font-size: 11px;
+                        color: #555;
+                        margin-top: 20px;
+                        text-align: right;
+                        direction: rtl;
+                    }
+                    .signature-section {
+                        margin-top: 60px;
+                        text-align: center;
+                        font-size: 11px;
+                    }
+                    .signature-section p {
+                        margin: 4px 0;
+                        color: #333;
+                    }
+                    .signature-title {
+                        font-weight: bold;
+                        color: #1A5276;
+                    }
+                    .divider {
+                        border: none;
+                        border-top: 1px solid #1A5276;
+                        margin: 15px 0;
+                    }
+                </style>
+
+                <div class="salary-cert-page">
+
+                    <!-- Header: To Bank + Date -->
+                    <div class="header-section">
+                        <span class="cert-date">
+                            <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/>
+                        </span>
+                        <span class="to-bank">الى : البنك الاهلي السعودي</span>
+                    </div>
+
+                    <!-- Certificate Body -->
+                    <p class="cert-body">
+                        تشهد <strong>شركة تكامل لحلول الأعمال</strong> أن المذكور أدناه أحد منسوبي الشركة حسب البيانات المذكورة وقد أُعطي
+                        هذه الشهادة بناءً على طلبه دون أدنى مسؤولية على الشركة .
+                    </p>
+
+                    <hr class="divider"/>
+
+                    <!-- Row 1: Name + ID -->
+                    <table class="info-table">
+                        <tr>
+                            <td class="label">رقم الهوية</td>
+                            <td class="label">الاسم</td>
+                        </tr>
+                        <tr>
+                            <td class="value">
+                                <t t-esc="o.employee_id.identification_id or ''"/>
+                            </td>
+                            <td class="value">
+                                <t t-esc="o.employee_id.name or ''"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Row 2: Position + Employment Date -->
+                    <table class="info-table">
+                        <tr>
+                            <td class="label">تاريخ التعيين</td>
+                            <td class="label">المسمى الوظيفي</td>
+                        </tr>
+                        <tr>
+                            <td class="value">
+                                <t t-esc="o.employee_id.first_contract_date or ''"/>
+                            </td>
+                            <td class="value">
+                                <t t-esc="o.employee_id.job_id.name or ''"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Row 3: Basic Salary + Housing Allowance -->
+                    <table class="info-table">
+                        <tr>
+                            <td class="label">بدل السكن</td>
+                            <td class="label">الراتب الأساسي</td>
+                        </tr>
+                        <tr>
+                            <td class="value">
+                                <t t-esc="'{:,.2f}'.format(o.housing_allowance or 0)"/>
+                            </td>
+                            <td class="value">
+                                <t t-esc="'{:,.2f}'.format(o.wage or 0)"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Row 4: Transportation + Phone -->
+                    <table class="info-table">
+                        <tr>
+                            <td class="label">بدل هاتف</td>
+                            <td class="label">بدل النقل</td>
+                        </tr>
+                        <tr>
+                            <td class="value">
+                                <t t-esc="'{:,.2f}'.format(o.phone_allowance or 0)"/>
+                            </td>
+                            <td class="value">
+                                <t t-esc="'{:,.2f}'.format(o.transportation_allowance or 0)"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Row 5: Total Salary -->
+                    <table class="info-table">
+                        <tr class="total-row">
+                            <td class="label" colspan="2" style="text-align:center;">الراتب الإجمالي</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td class="value" colspan="2" style="text-align:center; font-weight:bold;">
+                                <t t-esc="'{:,.2f}'.format((o.wage or 0) + (o.housing_allowance or 0) + (o.transportation_allowance or 0) + (o.phone_allowance or 0))"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Footer Note -->
+                    <p class="footer-note">
+                        ملاحظة : يفيد بالذمة المالية الدائنة أشهد أنه يتقاضى الراتب المبين أعلاه ولم يسبق له الحصول على شهادة مماثلة
+                        تستلزم بأكثر من هذه القيمة وذلك دون أدنى مسؤولية على الشركة .
+                    </p>
+
+                    <!-- Signature -->
+                    <div class="signature-section">
+                        <p class="signature-title">مـديـرعام إداره العمليات</p>
+                        <p>Operations General Manager</p>
+                        <br/>
+                        <br/>
+                        <p><t t-esc="o.company_id.name or ''"/></p>
+                    </div>
+
+                </div>
+            </div>
+            </t>
+                 </main>
+            </t>
+    </template>
+
+
+</odoo>

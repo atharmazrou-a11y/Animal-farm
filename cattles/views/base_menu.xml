@@ -1,0 +1,7 @@
+<odoo>
+
+<menuitem id="menu_cattle_root"
+              name="تسمين العجول"
+              sequence="10"/>
+
+</odoo>

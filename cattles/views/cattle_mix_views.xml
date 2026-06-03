@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="cattle_mix_list" model="ir.ui.view">
+        <field name="name">cattle.mix.list</field>
+        <field name="model">cattle.mix</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_mix"/>
+                <field name="price_for_kilo"/>
+                <field name="percent_for_prot"/>
+
+            </list>
+        </field>
+    </record>
+
+
+    <record id="cattle_mix_form" model="ir.ui.view">
+        <field name="name">cattle.mix.form</field>
+        <field name="model">cattle.mix</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="date_mix"/>
+                        <field name="cattle_feed_mix_type_ids">
+                            <list string="جدول تركيب الخلطة" editable="bottom">
+                                <field name="feed_name"/>
+                                <field name="qty" sum="إجمالي كمية المواد (كجم)"/>
+                                <field name="protein_percent" />
+                                <field name="protein_qty" sum="إجمالي كمية البروتين كجم"/>
+                                <field name="price_unit" />
+                                <field name="cost" sum="إجمالي تكلفة الخلطة"/>
+                            </list>
+                        </field>
+
+                        <field name="price_for_kilo"/>
+                        <field name="percent_for_prot"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <record id="cattle_mix_action" model="ir.actions.act_window">
+        <field name="name">cattle action </field>
+        <field name="res_model">cattle.mix</field>
+        <field name="view_mode">list,form</field>
+
+    </record>
+    <menuitem id="cattle_mix_menu"
+              name="الخلطات"
+              parent="menu_cattle_root"
+              action="cattle_mix_action"
+              sequence="6"/>
+</odoo>

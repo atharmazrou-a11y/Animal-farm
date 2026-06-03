@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cattle_feed_log,access_cattle_feed_log,model_cattle_feed_log,base.group_user,1,1,1,1
+access_cattle_feed_type,access_cattle_feed_type,model_cattle_feed_type,base.group_user,1,1,1,1
+access_cattle_batch,access_cattle_batch,model_cattle_batch,base.group_user,1,1,1,1
+access_cattle_feed_mix_type,access_cattle_feed_mix_type,model_cattle_feed_mix_type,base.group_user,1,1,1,1
+access_mix,access_mix,model_cattle_mix,base.group_user,1,1,1,1
+
+
+
+
